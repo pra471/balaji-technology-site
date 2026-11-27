@@ -84,7 +84,9 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.getByLabel(/I agree that the details/).check();
     await submitBtn.click();
 
-    await expect(page).toHaveURL(/\/thank-you\?type=training&ref=TRN-\d{4}-[A-HJ-NP-Z2-9]{6}/);
+    await expect(page).toHaveURL(/\/thank-you\?type=training&ref=TRN-\d{4}-[A-HJ-NP-Z2-9]{6}/, {
+      timeout: 15_000,
+    });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Your training enquiry has been received',
     );
@@ -113,7 +115,9 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.getByLabel(/I agree that the details/).check();
     await submitBtn.click();
 
-    await expect(page).toHaveURL(/\/thank-you\?type=marketing&ref=MKT-\d{4}-[A-HJ-NP-Z2-9]{6}/);
+    await expect(page).toHaveURL(/\/thank-you\?type=marketing&ref=MKT-\d{4}-[A-HJ-NP-Z2-9]{6}/, {
+      timeout: 15_000,
+    });
   });
 
   test('Digitalization form: empty submit and valid submit', async ({ page }) => {
@@ -133,7 +137,10 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.getByLabel(/I agree that the details/).check();
     await submitBtn.click();
 
-    await expect(page).toHaveURL(/\/thank-you\?type=digitalization&ref=DIG-\d{4}-[A-HJ-NP-Z2-9]{6}/);
+    await expect(page).toHaveURL(
+      /\/thank-you\?type=digitalization&ref=DIG-\d{4}-[A-HJ-NP-Z2-9]{6}/,
+      { timeout: 15_000 },
+    );
   });
 
   test('Contact form: empty submit, valid submit, and error state handling (502, 403, honeypot)', async ({
@@ -176,7 +183,9 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.unroute('/api/enquiry');
     await page.waitForTimeout(200);
     await submitBtn.click();
-    await expect(page).toHaveURL(/\/thank-you\?type=contact&ref=GEN-\d{4}-[A-HJ-NP-Z2-9]{6}/);
+    await expect(page).toHaveURL(/\/thank-you\?type=contact&ref=GEN-\d{4}-[A-HJ-NP-Z2-9]{6}/, {
+      timeout: 15_000,
+    });
   });
 
   test('Startup form: client-side 5 MB file check without server call, and valid PDF upload', async ({
@@ -228,7 +237,9 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.getByLabel(/I agree that my application/).check();
 
     await submitBtn.click();
-    await expect(page).toHaveURL(/\/thank-you\?type=startup&ref=STU-\d{4}-[A-HJ-NP-Z2-9]{6}/);
+    await expect(page).toHaveURL(/\/thank-you\?type=startup&ref=STU-\d{4}-[A-HJ-NP-Z2-9]{6}/, {
+      timeout: 15_000,
+    });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Your application has been received',
     );

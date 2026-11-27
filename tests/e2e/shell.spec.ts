@@ -68,9 +68,10 @@ test.describe('Layout shell (Phase 1)', () => {
     const servicesBtn = page.getByRole('button', { name: 'Services' });
     const panel = page.locator('#services-dropdown-panel');
 
-    // Open with Enter
+    // Open with Enter after hydration
+    await page.waitForLoadState('networkidle');
     await servicesBtn.focus();
-    await page.keyboard.press('Enter');
+    await servicesBtn.press('Enter');
     await expect(servicesBtn).toHaveAttribute('aria-expanded', 'true');
     await expect(panel).toBeVisible();
 

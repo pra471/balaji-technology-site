@@ -7,11 +7,13 @@ import { Card } from '@/components/ui/card';
 import { AppIcon } from '@/components/ui/icon';
 import { InfoCard } from '@/components/ui/info-card';
 import { digitalizationServiceContent } from '@/content/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: digitalizationServiceContent.seo.title,
   description: digitalizationServiceContent.seo.description,
-};
+  path: '/services/digitalization',
+});
 
 export default function DigitalizationPage() {
   const { shortName, hero, optionsSection, beforeEnquire, formSection } =

@@ -5,11 +5,13 @@ import { OptionCard } from '@/components/services/option-card';
 import { ServicePageTemplate } from '@/components/services/service-page-template';
 import { InfoCard } from '@/components/ui/info-card';
 import { marketingServiceContent } from '@/content/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: marketingServiceContent.seo.title,
   description: marketingServiceContent.seo.description,
-};
+  path: '/services/marketing',
+});
 
 export default function MarketingSupportPage() {
   const { shortName, hero, optionsSection, beforeEnquire, formSection } = marketingServiceContent;

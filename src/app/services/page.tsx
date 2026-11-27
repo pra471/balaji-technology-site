@@ -5,11 +5,13 @@ import { PageHero } from '@/components/sections/page-hero';
 import { ServiceCard } from '@/components/services/service-card';
 import { homeServicesCards, howItWorksContent } from '@/content/home';
 import { servicesOverviewContent } from '@/content/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: servicesOverviewContent.seo.title,
   description: servicesOverviewContent.seo.description,
-};
+  path: '/services',
+});
 
 export default function ServicesOverviewPage() {
   return (

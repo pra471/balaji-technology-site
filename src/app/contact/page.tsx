@@ -5,11 +5,13 @@ import { Card } from '@/components/ui/card';
 import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { contactContent } from '@/content/contact';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: contactContent.seo.title,
   description: contactContent.seo.description,
-};
+  path: '/contact',
+});
 
 function formatWhatsappHref(whatsapp: string): string {
   const digits = whatsapp.replace(/\D/g, '');

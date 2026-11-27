@@ -5,11 +5,13 @@ import { ProcessSteps } from '@/components/sections/how-it-works';
 import { ServicePageTemplate } from '@/components/services/service-page-template';
 import { InfoCard } from '@/components/ui/info-card';
 import { startupServiceContent } from '@/content/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: startupServiceContent.seo.title,
   description: startupServiceContent.seo.description,
-};
+  path: '/services/startup-support',
+});
 
 export default function StartupSupportPage() {
   const { shortName, hero, processSection, beforeApply, formSection } = startupServiceContent;

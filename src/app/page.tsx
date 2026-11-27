@@ -6,18 +6,49 @@ import { ProcessSteps } from '@/components/sections/how-it-works';
 import { PageHero } from '@/components/sections/page-hero';
 import { PromisesSection } from '@/components/sections/promises';
 import { ServiceCard } from '@/components/services/service-card';
+import { siteConfig } from '@/config/site';
 import { homeContent, homeServicesCards, howItWorksContent } from '@/content/home';
+import { env } from '@/lib/env';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: homeContent.seo.title,
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: homeContent.seo.title,
   description: homeContent.seo.description,
-};
+  path: '/',
+  absoluteTitle: true,
+});
+
+function buildOrganizationJsonLd() {
+  const org: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: env.NEXT_PUBLIC_SITE_URL,
+    logo: `${env.NEXT_PUBLIC_SITE_URL}/images/logo-mark-square.png`,
+  };
+
+  if (siteConfig.contact.email) {
+    org.email = siteConfig.contact.email;
+  }
+  if (siteConfig.contact.phone) {
+    org.telephone = siteConfig.contact.phone;
+  }
+  if (siteConfig.contact.address) {
+    org.address = siteConfig.contact.address;
+  }
+
+  return org;
+}
 
 export default function HomePage() {
+  const organizationJsonLd = buildOrganizationJsonLd();
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <PageHero
         eyebrow={homeContent.hero.eyebrow}
         heading={homeContent.hero.heading}

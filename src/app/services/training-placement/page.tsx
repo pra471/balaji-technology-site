@@ -5,11 +5,13 @@ import { OptionCard } from '@/components/services/option-card';
 import { ServicePageTemplate } from '@/components/services/service-page-template';
 import { InfoCard } from '@/components/ui/info-card';
 import { trainingServiceContent } from '@/content/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: trainingServiceContent.seo.title,
   description: trainingServiceContent.seo.description,
-};
+  path: '/services/training-placement',
+});
 
 export default function TrainingPlacementPage() {
   const { shortName, hero, optionsSection, beforeEnquire, formSection } = trainingServiceContent;

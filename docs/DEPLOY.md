@@ -68,6 +68,7 @@ Validate these at startup in `src/lib/env.ts` with Zod. The build should fail wi
 | `SEND_CONFIRMATION_EMAIL` | yes | `false` | `true` only after domain verification |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | yes | `0x4AAA…` | |
 | `TURNSTILE_SECRET_KEY` | yes | `0x4AAA…` | Server only |
+| `TURNSTILE_ALLOWED_HOSTNAMES` | no | `www.yourdomain.in,yourproject.vercel.app` | Optional comma-separated extra hostnames accepted by Turnstile verify (alongside `NEXT_PUBLIC_SITE_URL`, `VERCEL_URL`, and `VERCEL_BRANCH_URL`) |
 | `NEXT_PUBLIC_MAX_PRESENTATION_MB` | no | `4` | Clamped to 1–4 |
 | `UPSTASH_REDIS_REST_URL` | no | | Optional rate limiting (FORMS.md §4) |
 | `UPSTASH_REDIS_REST_TOKEN` | no | | Optional rate limiting |

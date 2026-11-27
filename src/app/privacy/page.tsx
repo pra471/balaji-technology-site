@@ -4,11 +4,13 @@ import { ButtonLink } from '@/components/ui/button';
 import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { privacyContent } from '@/content/legal';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: privacyContent.seo.title,
   description: privacyContent.seo.description,
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   const { legal } = siteConfig;

@@ -8,11 +8,13 @@ import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { aboutContent } from '@/content/about';
 import { homeServicesCards } from '@/content/home';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: aboutContent.seo.title,
   description: aboutContent.seo.description,
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   const { legal } = siteConfig;

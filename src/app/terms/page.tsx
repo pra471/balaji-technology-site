@@ -5,11 +5,13 @@ import { ButtonLink } from '@/components/ui/button';
 import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { termsContent } from '@/content/legal';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: termsContent.seo.title,
   description: termsContent.seo.description,
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   const { legal } = siteConfig;

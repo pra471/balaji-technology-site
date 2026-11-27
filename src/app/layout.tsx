@@ -15,6 +15,14 @@ export const metadata: Metadata = {
     default: 'Balaji Technologies — IT training, startup, marketing and digitalization support',
   },
   description: siteConfig.description,
+  openGraph: {
+    type: 'website',
+    siteName: siteConfig.name,
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
   robots: siteConfig.isPreview
     ? { index: false, follow: false }
     : { index: true, follow: true },
