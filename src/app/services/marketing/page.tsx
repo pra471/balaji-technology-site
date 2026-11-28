@@ -3,6 +3,7 @@ import { MarketingEnquiryForm } from '@/components/forms/service-forms';
 import { DetailsWeConfirmCard } from '@/components/sections/details-we-confirm';
 import { OptionCard } from '@/components/services/option-card';
 import { ServicePageTemplate } from '@/components/services/service-page-template';
+import { AppIcon } from '@/components/ui/icon';
 import { InfoCard } from '@/components/ui/info-card';
 import { marketingServiceContent } from '@/content/services';
 import { buildPageMetadata } from '@/lib/seo';
@@ -65,7 +66,7 @@ export default function MarketingSupportPage() {
         <>
           <InfoCard
             tone={beforeEnquire.noticeCard.tone}
-            icon={beforeEnquire.noticeCard.icon}
+            iconNode={<AppIcon name={beforeEnquire.noticeCard.icon} className="h-5 w-5" />}
             title={beforeEnquire.noticeCard.title}
             className="h-full"
           >

@@ -1,5 +1,9 @@
 import type { NextConfig } from 'next';
 
+const useUpgradeInsecure =
+  process.env.VERCEL === '1' ||
+  (process.env.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://');
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
@@ -12,7 +16,7 @@ const csp = [
   "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  'upgrade-insecure-requests',
+  ...(useUpgradeInsecure ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
 const nextConfig: NextConfig = {

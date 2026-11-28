@@ -88,7 +88,7 @@ export default function DigitalizationPage() {
         <>
           <InfoCard
             tone={beforeEnquire.noticeCard.tone}
-            icon={beforeEnquire.noticeCard.icon}
+            iconNode={<AppIcon name={beforeEnquire.noticeCard.icon} className="h-5 w-5" />}
             title={beforeEnquire.noticeCard.title}
             className="h-full"
           >

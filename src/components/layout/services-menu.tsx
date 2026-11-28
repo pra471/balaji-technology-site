@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ServiceTileIcon } from '@/components/ui/icon';
 import { headerNav, serviceNavItems } from '@/config/navigation';
 
@@ -27,6 +27,12 @@ export function ServicesMenu() {
       }
     }
 
+    function handleFocusIn(event: globalThis.FocusEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
     function handleKeyDown(event: globalThis.KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -36,21 +42,15 @@ export function ServicesMenu() {
     }
 
     document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('focusin', handleFocusIn);
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('focusin', handleFocusIn);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open]);
-
-  function handleContainerBlur(event: FocusEvent<HTMLDivElement>) {
-    const nextTarget = event.relatedTarget as Node | null;
-    if (nextTarget && containerRef.current?.contains(nextTarget)) {
-      return;
-    }
-    setOpen(false);
-  }
 
   function handlePanelKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const links = containerRef.current?.querySelectorAll<HTMLAnchorElement>('[data-dropdown-link]');
@@ -77,7 +77,7 @@ export function ServicesMenu() {
   }
 
   return (
-    <div ref={containerRef} className="relative" onBlur={handleContainerBlur}>
+    <div ref={containerRef} className="relative">
       <button
         ref={buttonRef}
         type="button"
@@ -110,6 +110,7 @@ export function ServicesMenu() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    tabIndex={0}
                     data-dropdown-link="true"
                     aria-current={isItemActive ? 'page' : undefined}
                     onClick={() => setOpen(false)}
@@ -134,6 +135,7 @@ export function ServicesMenu() {
 
           <Link
             href={headerNav.compareAllHref}
+            tabIndex={0}
             data-dropdown-link="true"
             aria-current={pathname === headerNav.compareAllHref ? 'page' : undefined}
             onClick={() => setOpen(false)}

@@ -65,7 +65,6 @@ export function SiteHeader() {
             alt=""
             width={38}
             height={32}
-            priority
             className="h-8 w-auto shrink-0"
           />
           <span className="text-base font-bold tracking-tight text-navy-900 sm:text-lg">

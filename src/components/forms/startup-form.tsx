@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -13,6 +12,7 @@ import {
 } from '@/components/forms/form-shell';
 import {
   buildErrorSummaryFromMap,
+  createLazyZodResolver,
   type FieldDescriptor,
 } from '@/components/forms/use-enquiry-form';
 import {
@@ -26,7 +26,7 @@ import { InfoCard } from '@/components/ui/info-card';
 import { formApiErrors } from '@/content/emails';
 import { startupServiceContent } from '@/content/services';
 import { getMaxPresentationMb, validatePresentationClient } from '@/lib/file-rules';
-import { startupFieldsSchema, type StartupFormValues } from '@/lib/validation/startup';
+import type { StartupFormValues } from '@/lib/validation/startup';
 
 const FIELD_DESCRIPTORS: Record<string, FieldDescriptor> = {
   fullName: { id: 'startup-fullName', label: 'Your full name' },
@@ -77,7 +77,9 @@ export function StartupApplicationForm() {
   }, []);
 
   const form = useForm<StartupFormValues>({
-    resolver: zodResolver(startupFieldsSchema),
+    resolver: createLazyZodResolver(() =>
+      import('@/lib/validation/startup').then((m) => m.startupFieldsSchema),
+    ),
     defaultValues: {
       formType: 'startup',
       fullName: '',

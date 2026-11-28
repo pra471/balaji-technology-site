@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -10,6 +9,7 @@ import {
   type FieldErrors,
   type FieldValues,
   type Path,
+  type Resolver,
 } from 'react-hook-form';
 import type { ZodType } from 'zod';
 import {
@@ -41,15 +41,28 @@ export function buildErrorSummaryFromMap(
   return { message, items };
 }
 
+export function createLazyZodResolver<TValues extends FieldValues>(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Zod schema output can differ from input due to transforms
+  loadSchema: () => Promise<ZodType<any, any, TValues>>,
+): Resolver<TValues> {
+  return async (values, context, options) => {
+    const [{ zodResolver }, schema] = await Promise.all([
+      import('@hookform/resolvers/zod'),
+      loadSchema(),
+    ]);
+    return zodResolver(schema)(values, context, options);
+  };
+}
+
 export function useEnquiryForm<TValues extends FieldValues>({
   formType,
-  schema,
+  loadSchema,
   defaultValues,
   fieldDescriptors,
 }: {
   formType: Exclude<FormType, 'startup'>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Zod schema output can differ from input due to transforms
-  schema: ZodType<any, any, TValues>;
+  loadSchema: () => Promise<ZodType<any, any, TValues>>;
   defaultValues: DefaultValues<TValues>;
   fieldDescriptors: Record<string, FieldDescriptor>;
 }) {
@@ -67,8 +80,13 @@ export function useEnquiryForm<TValues extends FieldValues>({
     startedAtRef.current = Date.now();
   }, []);
 
+  function prewarmValidation() {
+    void import('@hookform/resolvers/zod');
+    void loadSchema();
+  }
+
   const form = useForm<TValues>({
-    resolver: zodResolver(schema),
+    resolver: createLazyZodResolver(loadSchema),
     defaultValues,
     mode: 'onTouched',
   });
@@ -162,6 +180,7 @@ export function useEnquiryForm<TValues extends FieldValues>({
     isSubmitting,
     isSubmitted,
     errorSummary,
+    prewarmValidation,
     submitHandler: form.handleSubmit(handleValid, handleInvalid),
   };
 }

@@ -92,6 +92,11 @@ export function FormShell({
   const containerRef = useRef<HTMLDivElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const [shouldLoadTurnstile, setShouldLoadTurnstile] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // Load Turnstile only when the form scrolls near the viewport or on first field focus.
   useEffect(() => {
@@ -109,7 +114,7 @@ export function FormShell({
           observer.disconnect();
         }
       },
-      { rootMargin: '200px' },
+      { rootMargin: '0px' },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -187,7 +192,11 @@ export function FormShell({
 
       <form
         onSubmit={onSubmit}
-        onFocusCapture={() => setShouldLoadTurnstile(true)}
+        onFocusCapture={() => {
+          setShouldLoadTurnstile(true);
+          void import('@hookform/resolvers/zod');
+        }}
+        data-hydrated={hydrated ? 'true' : 'false'}
         noValidate
         className="relative mt-6 space-y-6"
       >

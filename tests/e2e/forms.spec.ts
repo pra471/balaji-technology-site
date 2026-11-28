@@ -59,11 +59,14 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     });
 
     await page.goto('/services/training-placement');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     const submitBtn = page.getByRole('button', { name: 'Send training enquiry' });
 
     // Empty submit -> error summary + field errors
     await submitBtn.click();
-    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible();
+    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible({
+      timeout: 10_000,
+    });
     await expect(page.getByRole('link', { name: /Full name: Enter your full name/ })).toBeVisible();
 
     // Wrong values
@@ -95,10 +98,13 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
   test('Marketing form: empty submit, short message, and valid submit', async ({ page }) => {
     await mockTurnstileAndWait(page, 'pass');
     await page.goto('/services/marketing');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     const submitBtn = page.getByRole('button', { name: 'Request consultation' });
 
     await submitBtn.click();
-    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible();
+    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible({
+      timeout: 10_000,
+    });
 
     await page.waitForTimeout(3100);
     await page.getByLabel(/Full name/).fill('Meera Iyer');
@@ -123,10 +129,13 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
   test('Digitalization form: empty submit and valid submit', async ({ page }) => {
     await mockTurnstileAndWait(page, 'pass');
     await page.goto('/services/digitalization');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     const submitBtn = page.getByRole('button', { name: 'Send enquiry' });
 
     await submitBtn.click();
-    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible();
+    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible({
+      timeout: 10_000,
+    });
 
     await page.waitForTimeout(3100);
     await page.getByLabel(/Contact name/).fill('Rohan Kulkarni');
@@ -148,11 +157,14 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
   }) => {
     await mockTurnstileAndWait(page, 'pass');
     await page.goto('/contact');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     const submitBtn = page.getByRole('button', { name: 'Send message' });
 
     // Empty submit
     await submitBtn.click();
-    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible();
+    await expect(page.getByText('Please fix the highlighted fields and try again.')).toBeVisible({
+      timeout: 10_000,
+    });
 
     // Test 502 delivery failure keeps user values and shows danger card
     await page.route('/api/enquiry', async (route) => {
@@ -191,8 +203,10 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
   test('Startup form: client-side 5 MB file check without server call, and valid PDF upload', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await mockTurnstileAndWait(page, 'pass');
     await page.goto('/services/startup-support');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     const submitBtn = page.getByRole('button', { name: 'Submit application' });
 
     // Empty submit
@@ -248,6 +262,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
   test('Spam rejections in browser: honeypot filled and Turnstile failure', async ({ page }) => {
     await mockTurnstileAndWait(page, 'fail');
     await page.goto('/contact');
+    await page.locator('form[data-hydrated="true"]').waitFor();
     await page.waitForTimeout(3100);
 
     await page.getByLabel(/Full name/).fill('Priya Menon');

@@ -1,5 +1,5 @@
+import { AlertCircle, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { AppIcon, type AppIconName } from '@/components/ui/icon';
 
 export type InfoCardTone = 'info' | 'neutral' | 'success' | 'danger';
 
@@ -10,7 +10,6 @@ const toneStyles: Record<
     icon: string;
     title: string;
     body: string;
-    defaultIcon: AppIconName;
   }
 > = {
   info: {
@@ -18,35 +17,44 @@ const toneStyles: Record<
     icon: 'text-info-700',
     title: 'text-info-900',
     body: 'text-ink-800',
-    defaultIcon: 'Info',
   },
   neutral: {
     container: 'bg-ink-50 border-ink-200',
     icon: 'text-ink-600',
     title: 'text-ink-900',
     body: 'text-ink-700',
-    defaultIcon: 'ShieldAlert',
   },
   success: {
     container: 'bg-success-50 border-success-200',
     icon: 'text-success-700',
     title: 'text-success-900',
     body: 'text-success-900',
-    defaultIcon: 'CheckCircle2',
   },
   danger: {
     container: 'bg-danger-50 border-danger-200',
     icon: 'text-danger-700',
     title: 'text-danger-900',
     body: 'text-danger-900',
-    defaultIcon: 'AlertCircle',
   },
 };
+
+function DefaultToneIcon({ tone }: { tone: InfoCardTone }) {
+  switch (tone) {
+    case 'info':
+      return <Info className="h-5 w-5" aria-hidden="true" />;
+    case 'neutral':
+      return <ShieldAlert className="h-5 w-5" aria-hidden="true" />;
+    case 'success':
+      return <CheckCircle2 className="h-5 w-5" aria-hidden="true" />;
+    case 'danger':
+      return <AlertCircle className="h-5 w-5" aria-hidden="true" />;
+  }
+}
 
 export interface InfoCardProps {
   tone: InfoCardTone;
   title: string;
-  icon?: AppIconName;
+  iconNode?: ReactNode;
   titleAs?: 'h2' | 'h3' | 'p';
   className?: string;
   children: ReactNode;
@@ -55,7 +63,7 @@ export interface InfoCardProps {
 export function InfoCard({
   tone,
   title,
-  icon,
+  iconNode,
   titleAs = 'h3',
   className,
   children,
@@ -71,7 +79,7 @@ export function InfoCard({
     >
       <div className="flex items-start gap-3">
         <span className={`mt-0.5 shrink-0 ${styles.icon}`}>
-          <AppIcon name={icon ?? styles.defaultIcon} className="h-5 w-5" />
+          {iconNode ?? <DefaultToneIcon tone={tone} />}
         </span>
         <div className="min-w-0 flex-1">
           <TitleTag className={`text-base font-semibold ${styles.title}`}>{title}</TitleTag>

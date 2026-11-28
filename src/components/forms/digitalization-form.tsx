@@ -5,10 +5,7 @@ import { FormShell } from '@/components/forms/form-shell';
 import { useEnquiryForm, type FieldDescriptor } from '@/components/forms/use-enquiry-form';
 import { CheckboxField, SelectField, TextField, TextareaField } from '@/components/ui/field';
 import { digitalizationServiceContent, sharedServiceContent } from '@/content/services';
-import {
-  digitalizationFieldsSchema,
-  type DigitalizationFormValues,
-} from '@/lib/validation/digitalization';
+import type { DigitalizationFormValues } from '@/lib/validation/digitalization';
 
 const FIELD_DESCRIPTORS: Record<string, FieldDescriptor> = {
   fullName: { id: 'digitalization-fullName', label: 'Contact name' },
@@ -39,7 +36,8 @@ export function DigitalizationEnquiryForm() {
     submitHandler,
   } = useEnquiryForm<DigitalizationFormValues>({
     formType: 'digitalization',
-    schema: digitalizationFieldsSchema,
+    loadSchema: () =>
+      import('@/lib/validation/digitalization').then((m) => m.digitalizationFieldsSchema),
     defaultValues: {
       formType: 'digitalization',
       fullName: '',

@@ -57,6 +57,7 @@ test.describe('Phase 3 pages and DESIGN.md §9 layout verification', () => {
     test(`page ${path} passes axe and has single H1 and no overflow at 360, 1024, 1440`, async ({
       page,
     }) => {
+      test.setTimeout(60_000);
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(path);

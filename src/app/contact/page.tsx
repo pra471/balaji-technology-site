@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ContactEnquiryForm } from '@/components/forms/service-forms';
 import { PageHero } from '@/components/sections/page-hero';
 import { Card } from '@/components/ui/card';
+import { AppIcon } from '@/components/ui/icon';
 import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { contactContent } from '@/content/contact';
@@ -103,7 +104,7 @@ export default function ContactPage() {
 
               <InfoCard
                 tone="info"
-                icon="MessageSquareText"
+                iconNode={<AppIcon name="MessageSquareText" className="h-5 w-5" />}
                 title={contactContent.leftColumn.whatHappensNext.title}
               >
                 <p>{contactContent.leftColumn.whatHappensNext.text}</p>

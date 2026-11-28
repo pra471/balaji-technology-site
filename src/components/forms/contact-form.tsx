@@ -6,7 +6,7 @@ import { useEnquiryForm, type FieldDescriptor } from '@/components/forms/use-enq
 import { CheckboxField, SelectField, TextField, TextareaField } from '@/components/ui/field';
 import { contactContent } from '@/content/contact';
 import { sharedServiceContent } from '@/content/services';
-import { contactFieldsSchema, type ContactFormValues } from '@/lib/validation/contact';
+import type { ContactFormValues } from '@/lib/validation/contact';
 
 const FIELD_DESCRIPTORS: Record<string, FieldDescriptor> = {
   fullName: { id: 'contact-fullName', label: 'Full name' },
@@ -32,7 +32,7 @@ export function ContactEnquiryForm() {
     submitHandler,
   } = useEnquiryForm<ContactFormValues>({
     formType: 'contact',
-    schema: contactFieldsSchema,
+    loadSchema: () => import('@/lib/validation/contact').then((m) => m.contactFieldsSchema),
     defaultValues: {
       formType: 'contact',
       fullName: '',

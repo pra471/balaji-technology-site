@@ -5,7 +5,7 @@ import { FormShell } from '@/components/forms/form-shell';
 import { useEnquiryForm, type FieldDescriptor } from '@/components/forms/use-enquiry-form';
 import { CheckboxField, SelectField, TextField, TextareaField } from '@/components/ui/field';
 import { sharedServiceContent, trainingServiceContent } from '@/content/services';
-import { trainingFieldsSchema, type TrainingFormValues } from '@/lib/validation/training';
+import type { TrainingFormValues } from '@/lib/validation/training';
 
 const FIELD_DESCRIPTORS: Record<string, FieldDescriptor> = {
   fullName: { id: 'training-fullName', label: 'Full name' },
@@ -33,7 +33,7 @@ export function TrainingEnquiryForm() {
     submitHandler,
   } = useEnquiryForm<TrainingFormValues>({
     formType: 'training',
-    schema: trainingFieldsSchema,
+    loadSchema: () => import('@/lib/validation/training').then((m) => m.trainingFieldsSchema),
     defaultValues: {
       formType: 'training',
       fullName: '',

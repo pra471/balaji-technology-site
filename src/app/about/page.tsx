@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CtaBand } from '@/components/sections/cta-band';
 import { PageHero } from '@/components/sections/page-hero';
 import { Card } from '@/components/ui/card';
-import { ServiceTileIcon } from '@/components/ui/icon';
+import { AppIcon, ServiceTileIcon } from '@/components/ui/icon';
 import { InfoCard } from '@/components/ui/info-card';
 import { siteConfig } from '@/config/site';
 import { aboutContent } from '@/content/about';
@@ -82,7 +82,7 @@ export default function AboutPage() {
           <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
             <InfoCard
               tone="neutral"
-              icon="FileText"
+              iconNode={<AppIcon name="FileText" className="h-5 w-5" />}
               title={aboutContent.companyDetails.registration.title}
               className="h-full"
             >
@@ -120,7 +120,7 @@ export default function AboutPage() {
 
             <InfoCard
               tone="neutral"
-              icon="UserCheck"
+              iconNode={<AppIcon name="UserCheck" className="h-5 w-5" />}
               title={aboutContent.companyDetails.team.title}
               className="h-full"
             >

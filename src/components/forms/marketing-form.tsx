@@ -5,7 +5,7 @@ import { FormShell } from '@/components/forms/form-shell';
 import { useEnquiryForm, type FieldDescriptor } from '@/components/forms/use-enquiry-form';
 import { CheckboxField, SelectField, TextField, TextareaField } from '@/components/ui/field';
 import { marketingServiceContent, sharedServiceContent } from '@/content/services';
-import { marketingFieldsSchema, type MarketingFormValues } from '@/lib/validation/marketing';
+import type { MarketingFormValues } from '@/lib/validation/marketing';
 
 const FIELD_DESCRIPTORS: Record<string, FieldDescriptor> = {
   fullName: { id: 'marketing-fullName', label: 'Full name' },
@@ -33,7 +33,7 @@ export function MarketingEnquiryForm() {
     submitHandler,
   } = useEnquiryForm<MarketingFormValues>({
     formType: 'marketing',
-    schema: marketingFieldsSchema,
+    loadSchema: () => import('@/lib/validation/marketing').then((m) => m.marketingFieldsSchema),
     defaultValues: {
       formType: 'marketing',
       fullName: '',
