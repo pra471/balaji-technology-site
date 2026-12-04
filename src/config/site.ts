@@ -42,21 +42,21 @@ export const siteConfig: SiteConfig = {
   isPreview: process.env.NEXT_PUBLIC_SITE_PREVIEW !== 'false',
 
   contact: {
-    email: null, // e.g. 'hello@yourdomain.in', to be confirmed by owner
-    phone: null, // e.g. '+91 XXXXX XXXXX', to be confirmed by owner
-    whatsapp: null, // optional, to be confirmed by owner
-    address: null, // optional, to be confirmed by owner
-    hours: null, // e.g. 'Mon–Sat, 10:00–18:00 IST', to be confirmed by owner
+    email: 'enquiry@balajitechnologies.com',
+    phone: '+91 87620 51703',
+    whatsapp: null,
+    address: 'Bengaluru, Karnataka, India',
+    hours: null,
   },
 
   social: [], // [{ label: 'LinkedIn', href: 'https://…' }], add only real URLs
 
   legal: {
-    entityName: null, // registered business name
-    registrationNumber: null, // e.g. Udyam / CIN / GSTIN, whichever applies
-    jurisdiction: null, // e.g. 'Karnataka, India'
-    dataRetentionPeriod: null, // e.g. '12 months'
-    privacyContactEmail: null,
-    lastUpdated: null, // date the legal pages were last reviewed
+    entityName: 'Balaji Technologies (Sole Proprietorship)',
+    registrationNumber: null,
+    jurisdiction: 'Bengaluru, Karnataka, India',
+    dataRetentionPeriod: null,
+    privacyContactEmail: 'privacy@balajitechnologies.com',
+    lastUpdated: '4 December 2026',
   },
 };

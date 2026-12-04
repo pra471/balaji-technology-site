@@ -31,8 +31,9 @@ test.describe('Phase 5 SEO and security headers', () => {
     const jsonLd = JSON.parse(jsonLdRaw!) as Record<string, unknown>;
     expect(jsonLd['@type']).toBe('Organization');
     expect(jsonLd.name).toBe('Balaji Technologies');
-    expect(jsonLd.email).toBeUndefined();
-    expect(jsonLd.telephone).toBeUndefined();
+    expect(jsonLd.email).toBe('enquiry@balajitechnologies.com');
+    expect(jsonLd.telephone).toBe('+91 87620 51703');
+    expect(jsonLd.address).toBe('Bengaluru, Karnataka, India');
     expect(jsonLd.aggregateRating).toBeUndefined();
   });
 

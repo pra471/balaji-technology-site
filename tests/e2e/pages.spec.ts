@@ -32,10 +32,9 @@ test.describe('Phase 3 pages and DESIGN.md §9 layout verification', () => {
 
     const footer = page.getByRole('contentinfo');
     await expect(
-      footer.getByText(
-        'Contact details are published once the organisation confirms them. Use the contact form to reach us in the meantime.',
-      ),
+      footer.getByRole('link', { name: 'enquiry@balajitechnologies.com' }),
     ).toBeVisible();
+    await expect(footer.getByRole('link', { name: '+91 87620 51703' })).toBeVisible();
 
     // Mobile scroll lock + close on route change
     await page.setViewportSize({ width: 360, height: 800 });
