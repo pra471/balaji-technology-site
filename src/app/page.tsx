@@ -36,6 +36,9 @@ function buildOrganizationJsonLd() {
   if (siteConfig.contact.address) {
     org.address = siteConfig.contact.address;
   }
+  if (siteConfig.social.length > 0) {
+    org.sameAs = siteConfig.social.map((item) => item.href);
+  }
 
   return org;
 }

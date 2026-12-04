@@ -2,14 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { footerNav } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-
-function formatWhatsappHref(whatsapp: string): string {
-  const digits = whatsapp.replace(/\D/g, '');
-  return `https://wa.me/${digits}`;
-}
+import { SocialLinksList } from '@/components/ui/social-links';
+import { formatTelHref, formatWhatsappHref } from '@/lib/contact-links';
 
 export function SiteFooter() {
-  const { contact, legal } = siteConfig;
+  const { contact, legal, social } = siteConfig;
   const hasContactDetails = Boolean(
     contact.email || contact.phone || contact.whatsapp || contact.address || contact.hours,
   );
@@ -59,7 +56,7 @@ export function SiteFooter() {
                     <dt className="font-semibold text-white">Phone:</dt>
                     <dd>
                       <a
-                        href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                        href={formatTelHref(contact.phone)}
                         className="underline underline-offset-4 hover:text-white focus-visible:outline-white"
                       >
                         {contact.phone}
@@ -105,6 +102,8 @@ export function SiteFooter() {
                 {footerNav.pendingContactNotice.afterLink}
               </p>
             )}
+
+            <SocialLinksList links={social} tone="dark" className="pt-1" />
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">

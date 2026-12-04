@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" rx="20" fill="#EEF6F6"/>
+  <circle cx="92" cy="76" r="38" fill="#E3E8F4"/>
+  <circle cx="324" cy="206" r="34" fill="#D5ECEC"/>
+  <!-- Blueprint grid card -->
+  <rect x="64" y="52" width="272" height="174" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Milestone step nodes along rising path -->
+  <path d="M96 184C138 184 146 138 196 138C240 138 258 94 298 94" stroke="#B6DDDD" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <circle cx="96" cy="184" r="14" fill="#1E2A5A"/>
+  <circle cx="96" cy="184" r="5" fill="#FFFFFF"/>
+  <circle cx="196" cy="138" r="14" fill="#158082"/>
+  <circle cx="196" cy="138" r="5" fill="#FFFFFF"/>
+  <circle cx="298" cy="94" r="16" fill="#1E2A5A"/>
+  <path d="M291 94L296 99L306 88" stroke="#70B9BA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating pitch deck / rocket card -->
+  <rect x="118" y="68" width="96" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="130" y="80" width="44" height="8" rx="4" fill="#158082"/>
+  <rect x="130" y="94" width="72" height="6" rx="3" fill="#CBD5E1"/>
+  <!-- Abstract geometric rocket icon -->
+  <g transform="translate(226 146)">
+    <rect x="0" y="0" width="92" height="62" rx="12" fill="#EEF2FF" stroke="#1E2A5A" stroke-width="1.5"/>
+    <path d="M46 12C54 20 56 30 56 40H36C36 30 38 20 46 12Z" fill="#158082"/>
+    <circle cx="46" cy="28" r="4.5" fill="#FFFFFF"/>
+    <path d="M36 34L28 42H36V34Z" fill="#1E2A5A"/>
+    <path d="M56 34L64 42H56V34Z" fill="#1E2A5A"/>
+    <path d="M41 44L46 52L51 44H41Z" fill="#70B9BA"/>
+  </g>
+  <!-- Bottom summary bars -->
+  <rect x="84" y="206" width="54" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="148" y="206" width="60" height="6" rx="3" fill="#E2E8F0"/>
+</svg>

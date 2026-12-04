@@ -1,27 +1,33 @@
+import Image from 'next/image';
 import type { ServiceIconName } from '@/config/navigation';
 import { homeServicesCards } from '@/content/home';
 
 export type IllustrationKey = 'training' | 'startup' | 'marketing' | 'digitalization';
 
-const illustrationFileNames: Record<IllustrationKey, string> = {
-  training: 'training.svg',
-  startup: 'startup.svg',
-  marketing: 'marketing.svg',
-  digitalization: 'digitalization.svg',
+const illustrationPaths: Record<IllustrationKey, string> = {
+  training: '/illustrations/training.svg',
+  startup: '/illustrations/startup.svg',
+  marketing: '/illustrations/marketing.svg',
+  digitalization: '/illustrations/digitalization.svg',
 };
 
-/**
- * Empty placeholder box matching DESIGN.md §5 dimensions and position until
- * unDraw SVGs are placed in /public/illustrations/.
- */
+/** Decorative hero illustration paired with the adjacent heading and copy. */
 export function HeroIllustration({ name }: { name: IllustrationKey }) {
   return (
     <div
       className="hidden lg:flex lg:items-center lg:justify-center"
       aria-hidden="true"
-      data-illustration-placeholder={illustrationFileNames[name]}
+      data-illustration={name}
     >
-      <div className="h-[340px] w-full max-w-[520px] max-h-[380px] rounded-xl border border-dashed border-navy-200 bg-white/70" />
+      <Image
+        src={illustrationPaths[name]}
+        alt=""
+        width={400}
+        height={280}
+        unoptimized
+        loading="lazy"
+        className="h-auto max-h-[380px] w-full max-w-[520px] object-contain"
+      />
     </div>
   );
 }
@@ -41,9 +47,19 @@ export function HomeServicesComposition() {
           <div
             key={service.id}
             className="flex flex-col items-center justify-center gap-3 rounded-xl border border-ink-200 bg-white p-5 shadow-card"
-            data-illustration-placeholder={illustrationFileNames[service.id]}
+            data-illustration={service.id}
           >
-            <div className="h-[120px] w-full rounded-lg border border-dashed border-navy-200 bg-navy-50/50" />
+            <div className="flex h-[120px] w-full items-center justify-center">
+              <Image
+                src={illustrationPaths[service.id]}
+                alt=""
+                width={400}
+                height={280}
+                unoptimized
+                loading="lazy"
+                className="h-[120px] w-auto object-contain"
+              />
+            </div>
             <span className="text-center text-sm font-semibold text-ink-700">
               {serviceShortTitles[service.icon]}
             </span>

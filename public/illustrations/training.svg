@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <rect width="400" height="280" rx="20" fill="#EEF6F6"/>
+  <circle cx="322" cy="64" r="36" fill="#D5ECEC"/>
+  <circle cx="72" cy="222" r="28" fill="#E3E8F4"/>
+  <!-- Presentation screen / workspace card -->
+  <rect x="64" y="46" width="236" height="162" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="64" y="46" width="236" height="32" rx="14" fill="#1E2A5A"/>
+  <rect x="64" y="64" width="236" height="14" fill="#1E2A5A"/>
+  <circle cx="84" cy="62" r="4" fill="#70B9BA"/>
+  <circle cx="98" cy="62" r="4" fill="#94A3B8"/>
+  <circle cx="112" cy="62" r="4" fill="#94A3B8"/>
+  <!-- Left curriculum blocks -->
+  <rect x="84" y="96" width="94" height="14" rx="5" fill="#158082"/>
+  <rect x="84" y="120" width="112" height="10" rx="4" fill="#CBD5E1"/>
+  <rect x="84" y="138" width="90" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="84" y="164" width="52" height="24" rx="6" fill="#EEF6F6" stroke="#158082" stroke-width="1.5"/>
+  <rect x="144" y="164" width="52" height="24" rx="6" fill="#EEF2FF" stroke="#1E2A5A" stroke-width="1.5"/>
+  <!-- Right progress rings / checklist -->
+  <rect x="216" y="96" width="64" height="92" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="248" cy="128" r="18" stroke="#D5ECEC" stroke-width="5"/>
+  <path d="M248 110 A18 18 0 1 1 232.4 137" stroke="#158082" stroke-width="5" stroke-linecap="round"/>
+  <rect x="230" y="160" width="36" height="6" rx="3" fill="#1E2A5A"/>
+  <rect x="234" y="172" width="28" height="6" rx="3" fill="#94A3B8"/>
+  <!-- Graduation cap / certification badge floating right -->
+  <rect x="256" y="148" width="88" height="84" rx="14" fill="#1E2A5A"/>
+  <polygon points="300,168 326,180 300,192 274,180" fill="#158082"/>
+  <path d="M284 186V198C284 202 291 206 300 206C309 206 316 202 316 198V186" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="322" y1="182" x2="322" y2="202" stroke="#70B9BA" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="322" cy="204" r="3" fill="#70B9BA"/>
+  <!-- Bottom desk line -->
+  <rect x="44" y="230" width="312" height="6" rx="3" fill="#CBD5E1"/>
+</svg>

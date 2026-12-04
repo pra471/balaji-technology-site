@@ -4,8 +4,10 @@ import { PageHero } from '@/components/sections/page-hero';
 import { Card } from '@/components/ui/card';
 import { AppIcon } from '@/components/ui/icon';
 import { InfoCard } from '@/components/ui/info-card';
+import { SocialLinksList } from '@/components/ui/social-links';
 import { siteConfig } from '@/config/site';
 import { contactContent } from '@/content/contact';
+import { formatTelHref, formatWhatsappHref } from '@/lib/contact-links';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -14,13 +16,8 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/contact',
 });
 
-function formatWhatsappHref(whatsapp: string): string {
-  const digits = whatsapp.replace(/\D/g, '');
-  return `https://wa.me/${digits}`;
-}
-
 export default function ContactPage() {
-  const { contact, legal } = siteConfig;
+  const { contact, legal, social } = siteConfig;
   const hasContactDetails = Boolean(
     contact.email || contact.phone || contact.whatsapp || contact.address || contact.hours,
   );
@@ -58,7 +55,7 @@ export default function ContactPage() {
                         <dt className="font-semibold text-ink-900">Phone</dt>
                         <dd>
                           <a
-                            href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                            href={formatTelHref(contact.phone)}
                             className="text-navy-900 underline underline-offset-4 hover:text-navy-600"
                           >
                             {contact.phone}
@@ -101,6 +98,8 @@ export default function ContactPage() {
                   <p>{contactContent.leftColumn.pendingDirectContact.text}</p>
                 </InfoCard>
               )}
+
+              <SocialLinksList links={social} tone="light" className="gap-y-2" />
 
               <InfoCard
                 tone="info"

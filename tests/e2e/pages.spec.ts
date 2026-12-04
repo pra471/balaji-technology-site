@@ -23,6 +23,7 @@ test.describe('Phase 3 pages and DESIGN.md §9 layout verification', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/about');
+    await page.waitForLoadState('networkidle');
 
     const aboutNav = page.getByRole('navigation', { name: 'Main' }).getByRole('link', {
       name: 'About',
@@ -100,7 +101,7 @@ test.describe('Phase 3 pages and DESIGN.md §9 layout verification', () => {
     await page.goto('/');
 
     // Home hero 2x2 composition visible on desktop
-    const heroTiles = page.locator('[data-illustration-placeholder]');
+    const heroTiles = page.locator('[data-illustration]');
     await expect(heroTiles).toHaveCount(4);
     await expect(heroTiles.first()).toBeVisible();
 
@@ -139,7 +140,7 @@ test.describe('Phase 3 pages and DESIGN.md §9 layout verification', () => {
 
     for (const route of serviceRoutes) {
       await page.goto(route.path);
-      await expect(page.locator('[data-illustration-placeholder]').first()).toBeVisible();
+      await expect(page.locator('[data-illustration]').first()).toBeVisible();
 
       const submitBtn = page.getByRole('button', { name: route.submit });
       const fitsOneLine = await submitBtn.evaluate((el) => el.scrollWidth <= el.clientWidth);

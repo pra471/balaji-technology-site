@@ -41,3 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local planning docs, AI instructions, and local key notes (keep local only)
+/docs/
+/AGENTS.md
+/CLAUDE.md
+/KEYS/

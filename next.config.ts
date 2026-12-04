@@ -1,12 +1,20 @@
 import type { NextConfig } from 'next';
 
+const isDev = process.env.NODE_ENV === 'development';
+
 const useUpgradeInsecure =
   process.env.VERCEL === '1' ||
   (process.env.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://');
 
+const scriptSrc = [
+  "script-src 'self' 'unsafe-inline'",
+  ...(isDev ? ["'unsafe-eval'"] : []),
+  'https://challenges.cloudflare.com',
+].join(' ');
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  scriptSrc,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
