@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const expectedOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').origin;
+
 test.describe('Phase 5 SEO and security headers', () => {
   test('home page returns security headers and SEO metadata + JSON-LD', async ({ page }) => {
     const response = await page.goto('/');
@@ -17,7 +19,7 @@ test.describe('Phase 5 SEO and security headers', () => {
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'http://localhost:3000',
+      expectedOrigin,
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_IN');
@@ -41,8 +43,8 @@ test.describe('Phase 5 SEO and security headers', () => {
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
-    expect(sitemapXml).toContain('http://localhost:3000/services/startup-support');
-    expect(sitemapXml).toContain('http://localhost:3000/contact');
+    expect(sitemapXml).toContain(`${expectedOrigin}/services/startup-support`);
+    expect(sitemapXml).toContain(`${expectedOrigin}/contact`);
     expect(sitemapXml).not.toContain('/thank-you');
 
     const robotsRes = await request.get('/robots.txt');

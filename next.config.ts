@@ -30,6 +30,9 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    inlineCss: true,
+  },
   async headers() {
     return [
       {
