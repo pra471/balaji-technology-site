@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { ServicesMenu } from '@/components/layout/services-menu';
 import { ButtonLink } from '@/components/ui/button';
@@ -13,13 +13,20 @@ import { siteConfig } from '@/config/site';
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const mobileOpen = mobileOpenPath === pathname;
+  const setMobileOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      setMobileOpenPath((prevPath) => {
+        const current = prevPath === pathname;
+        const resolved = typeof next === 'function' ? next(current) : next;
+        return resolved ? pathname : null;
+      });
+    },
+    [pathname],
+  );
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     function updateScroll() {
@@ -43,7 +50,7 @@ export function SiteHeader() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [mobileOpen]);
+  }, [mobileOpen, setMobileOpen]);
 
   return (
     <header

@@ -2,7 +2,7 @@
 
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   useForm,
   type DefaultValues,
@@ -10,6 +10,7 @@ import {
   type FieldValues,
   type Path,
   type Resolver,
+  type ResolverResult,
 } from 'react-hook-form';
 import type { ZodType } from 'zod';
 import {
@@ -43,14 +44,14 @@ export function buildErrorSummaryFromMap(
 
 export function createLazyZodResolver<TValues extends FieldValues>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Zod schema output can differ from input due to transforms
-  loadSchema: () => Promise<ZodType<any, any, TValues>>,
+  loadSchema: () => Promise<ZodType<any, TValues>>,
 ): Resolver<TValues> {
   return async (values, context, options) => {
     const [{ zodResolver }, schema] = await Promise.all([
       import('@hookform/resolvers/zod'),
       loadSchema(),
     ]);
-    return zodResolver(schema)(values, context, options);
+    return zodResolver(schema)(values, context, options) as Promise<ResolverResult<TValues>>;
   };
 }
 
@@ -62,7 +63,7 @@ export function useEnquiryForm<TValues extends FieldValues>({
 }: {
   formType: Exclude<FormType, 'startup'>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Zod schema output can differ from input due to transforms
-  loadSchema: () => Promise<ZodType<any, any, TValues>>;
+  loadSchema: () => Promise<ZodType<any, TValues>>;
   defaultValues: DefaultValues<TValues>;
   fieldDescriptors: Record<string, FieldDescriptor>;
 }) {
@@ -181,6 +182,7 @@ export function useEnquiryForm<TValues extends FieldValues>({
     isSubmitted,
     errorSummary,
     prewarmValidation,
-    submitHandler: form.handleSubmit(handleValid, handleInvalid),
+    submitHandler: (event: FormEvent<HTMLFormElement>) =>
+      form.handleSubmit(handleValid, handleInvalid)(event),
   };
 }

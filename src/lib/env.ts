@@ -44,25 +44,25 @@ function createEnvSchema(isVercelProduction: boolean) {
   return z
     .object({
       NEXT_PUBLIC_SITE_URL: z
-        .string({ required_error: 'NEXT_PUBLIC_SITE_URL is required' })
+        .string({ error: 'NEXT_PUBLIC_SITE_URL is required' })
         .trim()
         .url('NEXT_PUBLIC_SITE_URL must be a valid URL')
         .refine((url) => !url.endsWith('/'), {
           message: 'NEXT_PUBLIC_SITE_URL must not have a trailing slash',
         }),
       NEXT_PUBLIC_SITE_PREVIEW: z.enum(['true', 'false'], {
-        required_error: 'NEXT_PUBLIC_SITE_PREVIEW must be "true" or "false"',
+        error: 'NEXT_PUBLIC_SITE_PREVIEW must be "true" or "false"',
       }),
       EMAIL_TRANSPORT: z.enum(['resend', 'console', 'fail'], {
-        required_error: 'EMAIL_TRANSPORT must be "resend", "console", or "fail"',
+        error: 'EMAIL_TRANSPORT must be "resend", "console", or "fail"',
       }),
       RESEND_API_KEY: optionalString,
       EMAIL_FROM: z
-        .string({ required_error: 'EMAIL_FROM is required' })
+        .string({ error: 'EMAIL_FROM is required' })
         .trim()
         .email('EMAIL_FROM must be a valid email address'),
       TEAM_INBOX_EMAIL: z
-        .string({ required_error: 'TEAM_INBOX_EMAIL is required' })
+        .string({ error: 'TEAM_INBOX_EMAIL is required' })
         .trim()
         .min(1, 'TEAM_INBOX_EMAIL is required')
         .refine(
@@ -75,14 +75,14 @@ function createEnvSchema(isVercelProduction: boolean) {
         ),
       REPLY_TO_EMAIL: optionalEmail,
       SEND_CONFIRMATION_EMAIL: z.enum(['true', 'false'], {
-        required_error: 'SEND_CONFIRMATION_EMAIL must be "true" or "false"',
+        error: 'SEND_CONFIRMATION_EMAIL must be "true" or "false"',
       }),
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: z
-        .string({ required_error: 'NEXT_PUBLIC_TURNSTILE_SITE_KEY is required' })
+        .string({ error: 'NEXT_PUBLIC_TURNSTILE_SITE_KEY is required' })
         .trim()
         .min(1, 'NEXT_PUBLIC_TURNSTILE_SITE_KEY is required'),
       TURNSTILE_SECRET_KEY: z
-        .string({ required_error: 'TURNSTILE_SECRET_KEY is required' })
+        .string({ error: 'TURNSTILE_SECRET_KEY is required' })
         .trim()
         .min(1, 'TURNSTILE_SECRET_KEY is required'),
       TURNSTILE_ALLOWED_HOSTNAMES: optionalHostnames,
@@ -100,7 +100,7 @@ function createEnvSchema(isVercelProduction: boolean) {
     .superRefine((data, ctx) => {
       if (data.EMAIL_TRANSPORT === 'resend' && !data.RESEND_API_KEY) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           path: ['RESEND_API_KEY'],
           message: 'RESEND_API_KEY is required when EMAIL_TRANSPORT is "resend"',
         });
@@ -110,21 +110,21 @@ function createEnvSchema(isVercelProduction: boolean) {
       if (isLiveProduction) {
         if (data.EMAIL_TRANSPORT !== 'resend') {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['EMAIL_TRANSPORT'],
             message: 'EMAIL_TRANSPORT must be "resend" in live production',
           });
         }
         if (TEST_TURNSTILE_PREFIX.test(data.TURNSTILE_SECRET_KEY)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['TURNSTILE_SECRET_KEY'],
             message: 'TURNSTILE_SECRET_KEY cannot be a Cloudflare test key in live production',
           });
         }
         if (TEST_TURNSTILE_PREFIX.test(data.NEXT_PUBLIC_TURNSTILE_SITE_KEY)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             path: ['NEXT_PUBLIC_TURNSTILE_SITE_KEY'],
             message:
               'NEXT_PUBLIC_TURNSTILE_SITE_KEY cannot be a Cloudflare test key in live production',

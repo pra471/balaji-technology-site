@@ -59,12 +59,12 @@ export function requiredTextRule(label: string, min: number, max: number) {
     .superRefine((v, ctx) => {
       if (v.length < min) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: `${label} must be at least ${min} characters`,
         });
       } else if (v.length > max) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: `${label} must be ${max} characters or fewer`,
         });
       }

@@ -1,7 +1,14 @@
 'use client';
 
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { HoneypotField } from '@/components/forms/honeypot-field';
 import { TurnstileField } from '@/components/forms/turnstile-field';
 import { Button } from '@/components/ui/button';
@@ -68,6 +75,10 @@ export interface FormShellProps {
   children: ReactNode;
 }
 
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function FormShell({
   formType,
   heading,
@@ -92,11 +103,7 @@ export function FormShell({
   const containerRef = useRef<HTMLDivElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const [shouldLoadTurnstile, setShouldLoadTurnstile] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
+  const hydrated = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
   // Load Turnstile only when the form scrolls near the viewport or on first field focus.
   useEffect(() => {

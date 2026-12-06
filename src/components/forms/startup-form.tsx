@@ -3,7 +3,7 @@
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useForm, type FieldErrors } from 'react-hook-form';
+import { useForm, useWatch, type FieldErrors } from 'react-hook-form';
 import {
   FormShell,
   getApiErrorMessage,
@@ -99,12 +99,12 @@ export function StartupApplicationForm() {
 
   const {
     register,
-    watch,
     setError,
     formState: { errors, isDirty },
   } = form;
 
-  const summaryValue = watch('ideaSummary') ?? '';
+  const summaryValue =
+    useWatch({ control: form.control, name: 'ideaSummary', defaultValue: '' }) ?? '';
 
   function resetTurnstile() {
     setTurnstileToken('');
@@ -243,7 +243,7 @@ export function StartupApplicationForm() {
       turnstileRef={turnstileRef}
       onTurnstileToken={setTurnstileToken}
       errorSummary={errorSummary}
-      onSubmit={form.handleSubmit(handleValid, handleInvalid)}
+      onSubmit={(event) => form.handleSubmit(handleValid, handleInvalid)(event)}
       topNotice={
         <InfoCard tone="info" title={haveReadyTitle} titleAs="h3">
           <ul className="list-disc space-y-1 pl-5">

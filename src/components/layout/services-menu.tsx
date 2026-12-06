@@ -3,20 +3,27 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ServiceTileIcon } from '@/components/ui/icon';
 import { headerNav, serviceNavItems } from '@/config/navigation';
 
 export function ServicesMenu() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const setOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      setOpenPath((prevPath) => {
+        const current = prevPath === pathname;
+        const resolved = typeof next === 'function' ? next(current) : next;
+        return resolved ? pathname : null;
+      });
+    },
+    [pathname],
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isServicesActive = pathname === '/services' || pathname.startsWith('/services/');
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +57,7 @@ export function ServicesMenu() {
       document.removeEventListener('focusin', handleFocusIn);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   function handlePanelKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const links = containerRef.current?.querySelectorAll<HTMLAnchorElement>('[data-dropdown-link]');
