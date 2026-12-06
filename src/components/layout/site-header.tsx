@@ -65,17 +65,17 @@ export function SiteHeader() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+          className="inline-flex min-h-11 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
         >
-          <Image
-            src="/images/logo-mark.png"
-            alt=""
-            width={38}
-            height={32}
-            className="h-8 w-auto shrink-0"
-          />
-          <span className="text-base font-bold tracking-tight text-navy-900 sm:text-lg">
-            {siteConfig.name}
+          <span className="inline-flex items-center rounded-lg bg-[#0e141f] px-2.5 py-1.5 shadow-sm ring-1 ring-navy-900/15">
+            <Image
+              src="/images/logo.png"
+              alt={siteConfig.name}
+              width={788}
+              height={280}
+              priority
+              className="h-8 w-auto shrink-0 sm:h-9"
+            />
           </span>
         </Link>
 

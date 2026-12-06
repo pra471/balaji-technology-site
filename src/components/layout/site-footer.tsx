@@ -20,18 +20,17 @@ export function SiteFooter() {
           <div className="space-y-4 lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span className="inline-flex items-center justify-center rounded-lg bg-white p-1">
+              <span className="inline-flex items-center rounded-xl bg-[#0e141f] px-3 py-2 ring-1 ring-white/15">
                 <Image
-                  src="/images/logo-mark.png"
-                  alt=""
-                  width={38}
-                  height={32}
-                  className="h-8 w-auto shrink-0"
+                  src="/images/logo.png"
+                  alt={siteConfig.name}
+                  width={788}
+                  height={280}
+                  className="h-10 w-auto shrink-0 sm:h-11"
                 />
               </span>
-              <span className="text-lg font-bold tracking-tight text-white">{siteConfig.name}</span>
             </Link>
 
             <p className="max-w-md text-sm leading-relaxed text-navy-100">{footerNav.tagline}</p>

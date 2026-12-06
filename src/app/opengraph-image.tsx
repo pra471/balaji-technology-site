@@ -44,15 +44,16 @@ export default function OpenGraphImage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '120px',
-              height: '120px',
-              borderRadius: '24px',
-              backgroundColor: '#ffffff',
-              padding: '16px',
+              width: '128px',
+              height: '128px',
+              borderRadius: '28px',
+              backgroundColor: '#0e141f',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
+              overflow: 'hidden',
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoSrc} alt="" width={88} height={88} />
+            <img src={logoSrc} alt="" width={128} height={128} />
           </div>
           <div
             style={{
