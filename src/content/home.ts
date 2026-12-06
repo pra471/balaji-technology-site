@@ -51,7 +51,7 @@ export const homeServicesCards: readonly HomeServiceCardData[] = [
     shortName: 'Marketing Support',
     title: 'Marketing Support',
     summary:
-      'One-time and duration-based marketing engagements for businesses that need consistent promotion rather than one-off campaigns.',
+      'Flexible marketing support, from one-time projects to ongoing promotional campaigns tailored to your business needs.',
     highlights: [
       'One-time, fixed-scope engagements',
       'Duration-based ongoing support',
@@ -148,7 +148,7 @@ export const homeContent = {
   whatWeDo: {
     heading: 'What we do',
     intro:
-      'Pick the service that matches what you need. Each page explains what is included, what we still need to confirm with you, and how to get in touch.',
+      'Pick the service that matches what you need. Each page explains what is included, what we confirm with you directly, and how to get in touch.',
   },
   promises: {
     heading: 'What we will and will not promise',
@@ -167,8 +167,8 @@ export const homeContent = {
       },
       {
         icon: 'FileText',
-        title: 'What is still being finalised',
-        text: 'Pricing, programme durations and formal terms are being confirmed. Nothing on this site is an offer until we have put it in writing to you.',
+        title: 'Clear terms in writing',
+        text: 'Scope, pricing and timelines depend on your goals and are confirmed in writing before work begins. Nothing on this site is an offer until put in writing.',
       },
     ] satisfies readonly PromiseCardData[],
   },
@@ -184,7 +184,7 @@ export const homeContent = {
       {
         question: 'What happens to the information I submit?',
         answer:
-          "It is sent to our team's private inbox and used only to review and respond to your request. We never publish, sell or share what you send.",
+          "It is sent to our team's private inbox and used only to review and respond to your request. We do not sell or publicly share the information you submit. Trusted service providers may process information where necessary to operate the website and provide our services.",
       },
       {
         question: 'Do you guarantee a job after training?',

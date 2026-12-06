@@ -112,7 +112,7 @@ export function MarketingEnquiryForm() {
         id="marketing-option"
         label="Which engagement are you asking about?"
         options={optionChoices}
-        hint="Options are still being finalised, so choosing is optional."
+        hint="Choosing an engagement length is optional — select one or leave it as 'Not sure yet'."
         error={errors.option?.message}
         {...register('option')}
       />

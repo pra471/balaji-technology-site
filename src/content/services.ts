@@ -14,7 +14,7 @@ export const sharedServiceContent = {
   },
   detailsWeConfirm: {
     heading: 'Details we confirm with you directly',
-    text: 'These are not published yet because they are being finalised. Ask us and we will give you the current position in writing.',
+    text: 'These details depend on your requirements and goals. Enquire with us and we will share the applicable options and scope in writing.',
   },
   consent: {
     text: 'I agree that the details I have provided may be sent to and stored by the team to respond to this enquiry.',
@@ -32,7 +32,7 @@ export const servicesOverviewContent = {
       'Four services: IT training and placement support, startup support, marketing support, and business digitalization and e-commerce.',
   },
   heading: 'Our services',
-  text: 'Each service has its own process and its own form. Read what is included, then send us the details — a member of our team reviews every submission.',
+  text: 'Each service has its own enquiry form and requirements. Read what is included, then send us the details — a member of our team reviews every submission.',
 } as const;
 
 export const trainingServiceContent = {
@@ -84,7 +84,7 @@ export const trainingServiceContent = {
     noticeCard: {
       tone: 'neutral' as const,
       icon: 'Briefcase' as AppIconName,
-      title: 'On placement support',
+      title: 'About placement support',
       text: 'Placement support means we help you prepare and apply: interview practice, feedback on your profile, and guidance through the process. Hiring decisions belong to employers. We do not guarantee a job, an interview, or a salary, and we are not an employment agency.',
     },
     detailsItems: [
@@ -219,7 +219,7 @@ export const marketingServiceContent = {
   shortName: 'Marketing Support',
   hero: {
     heading: 'Marketing Support',
-    text: 'One-time and duration-based marketing engagements for businesses that need consistent promotion rather than one-off campaigns.',
+    text: 'Flexible marketing support, from one-time projects to ongoing promotional campaigns tailored to your business needs.',
     primaryCta: {
       label: 'Request a marketing consultation',
       href: '#enquire',
@@ -321,7 +321,7 @@ export const digitalizationServiceContent = {
   optionsSection: {
     heading: 'Three ways to get online',
     intro:
-      'They are not alternatives to each other so much as different answers to different problems. We will tell you which one actually fits your business.',
+      'Each option addresses a different business need. We will help you identify the approach that best fits your products and business goals.',
     suitedToLabel: 'Suited to:',
     whatWeDoLabel: 'What we do',
     cards: [
@@ -375,7 +375,7 @@ export const digitalizationServiceContent = {
       { icon: 'Store', text: 'Which marketplaces and quick-commerce platforms are supported' },
       { icon: 'ClipboardList', text: 'What platform onboarding includes' },
       { icon: 'Globe', text: 'Website build scope, timeline and pricing' },
-      { icon: 'Wrench', text: 'Whether ongoing maintenance is offered' },
+      { icon: 'Wrench', text: 'Scope, availability and pricing of ongoing maintenance' },
     ] satisfies readonly DetailConfirmItem[],
   },
   formSection: {

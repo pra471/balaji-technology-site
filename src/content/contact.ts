@@ -20,9 +20,10 @@ export const contactContent = {
     },
     yourDetails: {
       title: 'Your details',
-      baseText: 'We use what you send only to respond to this enquiry. We do not sell or share it.',
+      baseText:
+        'We use what you send only to respond to this enquiry. We do not sell or share your information for unrelated purposes.',
       retentionPendingText:
-        'Our retention period is being finalised and will be published in the privacy policy.',
+        'Records are retained only as long as reasonably necessary to handle your request, as explained in our privacy policy.',
     },
   },
   formSection: {

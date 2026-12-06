@@ -11,7 +11,7 @@ export const aboutContent = {
     heading: 'What we do',
     paragraphs: [
       'We help people build IT careers and help businesses start, market and digitalize.',
-      'Those needs look different on the surface but share a shape: someone has a goal, is missing a specific capability, and needs a structured process rather than general advice. We provide the process.',
+      'Whether someone is building an IT career or growing a business, the right guidance and practical support can make a difference. We provide structured services to help them move towards their goals.',
     ],
   },
   howWeWork: {
@@ -50,7 +50,7 @@ export const aboutContent = {
     },
     team: {
       title: 'Team',
-      text: 'We do not list team members, credentials or client names on this site because none have been supplied for publication. We would rather show nothing than show something unverified.',
+      text: 'We do not publish unverified client lists, exaggerated testimonials or unsubstantiated claims. Our team works with clients directly and confirms every scope and engagement in writing.',
     },
   },
 } as const;
