@@ -102,6 +102,7 @@ export function MarketingEnquiryForm() {
           type="tel"
           label="Phone"
           autoComplete="tel"
+          required
           hint="Include your country code if you are outside India."
           error={errors.phone?.message}
           {...register('phone')}

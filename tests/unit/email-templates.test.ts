@@ -25,10 +25,10 @@ describe('Email safety and templates', () => {
         formType: 'training',
         fullName: 'Asha\r\nRao',
         email: 'asha@example.com',
-        phone: undefined,
+        phone: '+919876543210',
         option: 'general_support',
         areaOfInterest: '<script>alert(1)</script>',
-        message: 'Testing "quotes" & tags',
+        message: undefined,
         consent: true,
       },
     });
@@ -37,7 +37,8 @@ describe('Email safety and templates', () => {
     expect(email.subject).not.toMatch(/[\r\n]/);
     expect(email.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(email.html).not.toContain('<script>');
-    expect(email.text).toContain('Phone: Not provided');
+    expect(email.text).toContain('Phone: +919876543210');
+    expect(email.text).toContain('Anything else we should know?: Not provided');
     expect(email.text).toContain('Submitted:     26 Nov 2026, 11:32 IST');
   });
 
@@ -49,7 +50,7 @@ describe('Email safety and templates', () => {
         formType: 'contact',
         fullName: 'Priya Menon',
         email: 'priya@example.com',
-        phone: undefined,
+        phone: '+919822233344',
         topic: 'General question',
         message: 'Could you share your training schedule details?',
         consent: true,

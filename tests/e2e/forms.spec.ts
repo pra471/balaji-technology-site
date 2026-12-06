@@ -109,6 +109,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.waitForTimeout(3100);
     await page.getByLabel(/Full name/).fill('Meera Iyer');
     await page.getByLabel(/Email address/).fill('meera@example.com');
+    await page.getByLabel(/Phone/).fill('+91 98111 22233');
     await page.getByLabel(/What do you want to promote?/).fill('Short');
     await submitBtn.click();
     await expect(
@@ -141,6 +142,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.getByLabel(/Contact name/).fill('Rohan Kulkarni');
     await page.getByLabel(/Business name/).fill('Deccan Spices');
     await page.getByLabel(/Email address/).fill('rohan@example.com');
+    await page.getByLabel(/Phone/).fill('+91 99887 76655');
     await page.getByLabel(/Which option do you need?/).selectOption('ecommerce');
     await page.getByLabel(/Approximate number of products/).selectOption('11-50');
     await page.getByLabel(/I agree that the details/).check();
@@ -178,6 +180,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
     await page.waitForTimeout(3100);
     await page.getByLabel(/Full name/).fill('Priya Menon');
     await page.getByLabel(/Email address/).fill('priya@example.com');
+    await page.getByLabel(/Phone/).fill('+91 98222 33344');
     await page.getByLabel(/What is this about?/).selectOption('General question');
     await page.getByLabel(/Message/).fill('Testing that typed details stay intact on server failure.');
     await page.getByLabel(/I agree that the details/).check();
@@ -240,6 +243,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
 
     await page.getByLabel(/Your full name/).fill('Vikram Nair');
     await page.getByLabel(/Email address/).fill('vikram@example.com');
+    await page.getByLabel(/Phone/).fill('+91 91234 56789');
     await page.getByLabel(/Startup or idea name/).fill('KisanGrid');
     await page.getByLabel(/Idea title/).fill('Cold-chain monitoring for rural produce');
     await page
@@ -267,6 +271,7 @@ test.describe('Phase 4 forms, validation, spam checks, and email handling', () =
 
     await page.getByLabel(/Full name/).fill('Priya Menon');
     await page.getByLabel(/Email address/).fill('priya@example.com');
+    await page.getByLabel(/Phone/).fill('+91 98222 33344');
     await page.getByLabel(/What is this about?/).selectOption('General question');
     await page.getByLabel(/Message/).fill('Testing spam verification error message in browser.');
     await page.getByLabel(/I agree that the details/).check();

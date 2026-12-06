@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+const PHONE_REQUIRED_ERROR = 'Enter your phone number';
 const PHONE_ERROR =
   'Enter a valid phone number. Include your country code if you are outside India.';
 const EMAIL_ERROR = 'Enter a valid email address, like name@example.com';
@@ -30,13 +31,19 @@ export const emailRule = z
 
 export const phoneRule = z
   .string()
-  .optional()
-  .transform((v) => {
-    const trimmed = v?.trim() ?? '';
-    return trimmed ? normalizePhone(trimmed) : undefined;
-  })
-  .refine((v) => v === undefined || /^\+?\d{7,15}$/.test(v), {
-    message: PHONE_ERROR,
+  .transform((v) => normalizePhone(v))
+  .superRefine((v, ctx) => {
+    if (!v) {
+      ctx.addIssue({
+        code: 'custom',
+        message: PHONE_REQUIRED_ERROR,
+      });
+    } else if (!/^\+?\d{7,15}$/.test(v)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: PHONE_ERROR,
+      });
+    }
   });
 
 export function optionalTextRule(label: string, max: number) {

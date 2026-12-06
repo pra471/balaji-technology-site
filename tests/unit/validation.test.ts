@@ -51,7 +51,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'startup',
       fullName: 'Vikram Nair',
       email: 'vikram@example.com',
-      phone: '',
+      phone: '+91 91234 56789',
       startupName: 'KisanGrid',
       ideaTitle: 'Cold-chain monitoring for rural produce',
       referralSource: '',
@@ -68,6 +68,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'startup',
       fullName: 'Vikram Nair',
       email: 'vikram@example.com',
+      phone: '',
       startupName: 'K',
       ideaTitle: 'Hey',
       ideaSummary: 'Too short',
@@ -77,6 +78,7 @@ describe('Form Zod validation schemas', () => {
     expect(invalid.success).toBe(false);
     if (!invalid.success) {
       const messages = Object.fromEntries(invalid.error.issues.map((i) => [i.path[0], i.message]));
+      expect(messages.phone).toBe('Enter your phone number');
       expect(messages.startupName).toBe('Startup or idea name must be at least 2 characters');
       expect(messages.ideaTitle).toBe('Idea title must be at least 4 characters');
       expect(messages.ideaSummary).toBe('Idea summary must be at least 40 characters');
@@ -90,6 +92,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'marketing',
       fullName: 'Meera Iyer',
       email: 'meera@example.com',
+      phone: '+91 98765 43210',
       message: 'We want to launch our new herbal tea range across Bengaluru.',
       consent: true,
     });
@@ -102,6 +105,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'marketing',
       fullName: 'Meera Iyer',
       email: 'meera@example.com',
+      phone: '+91 98765 43210',
       message: 'Hi',
       consent: true,
     });
@@ -119,6 +123,7 @@ describe('Form Zod validation schemas', () => {
       fullName: 'Rohan Kulkarni',
       businessName: 'Deccan Spices',
       email: 'rohan@example.com',
+      phone: '+91 99887 76655',
       option: 'ecommerce',
       productCount: '11-50',
       consent: true,
@@ -130,6 +135,7 @@ describe('Form Zod validation schemas', () => {
       fullName: 'Rohan Kulkarni',
       businessName: '',
       email: 'rohan@example.com',
+      phone: '+91 99887 76655',
       option: '',
       consent: true,
     });
@@ -148,6 +154,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'contact',
       fullName: 'Priya Menon',
       email: 'priya@example.com',
+      phone: '+91 98765 00000',
       topic: 'Data request',
       message: 'Please delete my earlier enquiry TRN-2611-K7M4QB from your inbox.',
       consent: true,
@@ -158,6 +165,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'contact',
       fullName: 'Priya Menon',
       email: 'priya@example.com',
+      phone: '',
       topic: 'Unknown topic',
       message: 'Short',
       consent: true,
@@ -165,6 +173,7 @@ describe('Form Zod validation schemas', () => {
     expect(invalid.success).toBe(false);
     if (!invalid.success) {
       const messages = Object.fromEntries(invalid.error.issues.map((i) => [i.path[0], i.message]));
+      expect(messages.phone).toBe('Enter your phone number');
       expect(messages.topic).toBe('Choose an option');
       expect(messages.message).toBe('Message must be at least 10 characters');
     }
@@ -175,6 +184,7 @@ describe('Form Zod validation schemas', () => {
       formType: 'contact',
       fullName: 'Priya Menon',
       email: 'priya@example.com',
+      phone: '+91 98765 00000',
       topic: 'General question',
       message: 'Testing safe relative sourcePage normalization.',
       consent: true,
@@ -189,6 +199,7 @@ describe('Form Zod validation schemas', () => {
         formType: 'contact',
         fullName: 'Priya Menon',
         email: 'priya@example.com',
+        phone: '+91 98765 00000',
         topic: 'General question',
         message: 'Testing unsafe sourcePage normalization.',
         consent: true,

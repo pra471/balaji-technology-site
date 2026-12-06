@@ -99,7 +99,7 @@ describe('API route integration tests', () => {
         fullName: 'Meera Iyer',
         businessName: 'Nilgiri Tea Co',
         email: 'meera@example.com',
-        phone: '',
+        phone: '+91 98111 22233',
         option: 'm3',
         message: 'Launching retail packs across South India and seeking structured promotion.',
         consent: true,
@@ -143,7 +143,7 @@ describe('API route integration tests', () => {
         formType: 'contact',
         fullName: 'Priya Menon',
         email: 'priya@example.com',
-        phone: '',
+        phone: '+91 98222 33344',
         topic: 'General question',
         message: 'Could you confirm which service fits an early retail business?',
         consent: true,
@@ -231,6 +231,7 @@ describe('API route integration tests', () => {
         formType: 'contact',
         fullName: 'Human User',
         email: 'human@example.com',
+        phone: '+91 98222 33344',
         topic: 'General question',
         message: 'Valid message content here.',
         consent: true,
@@ -248,6 +249,7 @@ describe('API route integration tests', () => {
         formType: 'contact',
         fullName: 'A',
         email: 'not-an-email',
+        phone: '',
         topic: '',
         message: 'hi',
         consent: false,
@@ -264,6 +266,7 @@ describe('API route integration tests', () => {
     };
     expect(badJson.error).toBe('validation');
     expect(badJson.fieldErrors.fullName).toBe('Enter your full name');
+    expect(badJson.fieldErrors.phone).toBe('Enter your phone number');
 
     // Startup wrong magic bytes -> 400 validation fieldErrors.presentation
     const badFileRes = await startupPost(
@@ -271,6 +274,7 @@ describe('API route integration tests', () => {
         {
           fullName: 'Vikram Nair',
           email: 'vikram@example.com',
+          phone: '+91 91234 56789',
           startupName: 'KisanGrid',
           ideaTitle: 'Cold-chain monitoring',
           ideaSummary:
@@ -301,6 +305,7 @@ describe('API route integration tests', () => {
         formType: 'contact',
         fullName: 'Priya Menon',
         email: 'priya@example.com',
+        phone: '+91 98222 33344',
         topic: 'General question',
         message: 'Testing email failure handling.',
         consent: true,

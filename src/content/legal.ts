@@ -91,7 +91,7 @@ export const privacyContent = {
           heading: '3.1 Enquiry, training, marketing, digitalization and contact forms',
           bullets: [
             { text: 'Full name or contact name, and business name where requested.' },
-            { text: 'Email address and, if provided, telephone number.' },
+            { text: 'Email address and phone number.' },
             { text: 'Selected service option, product/service details and your message.' },
             { text: 'Submission reference number, source page and date/time of consent.' },
           ],
@@ -100,7 +100,7 @@ export const privacyContent = {
           heading: '3.2 Startup support applications',
           bullets: [
             {
-              text: 'Applicant contact details (name, email address, optional phone number), startup or idea name, idea title and summary, problem statement, target users, pitch video link and uploaded presentation file (PDF, PPT or PPTX).',
+              text: 'Applicant contact details (name, email address, phone number), startup or idea name, idea title and summary, problem statement, target users, pitch video link and uploaded presentation file (PDF, PPT or PPTX).',
             },
           ],
         },
