@@ -69,7 +69,7 @@ function FieldFeedback({
 }
 
 const inputBaseClass =
-  'mt-1.5 block w-full rounded-lg border bg-white px-3 text-base text-ink-900 transition-colors duration-150 placeholder:text-ink-500 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-navy-600';
+  'mt-1.5 block w-full max-w-full min-w-0 rounded-lg border bg-white px-3 text-base text-ink-900 transition-colors duration-150 placeholder:text-ink-500 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-navy-600';
 
 function getControlBorder(error?: string): string {
   return error ? 'border-danger-700' : 'border-ink-300';

@@ -45,7 +45,7 @@ export function PageHero({
               : 'max-w-3xl'
           }
         >
-          <div>
+          <div className="min-w-0">
             {breadcrumbs && breadcrumbs.length > 0 ? (
               <nav aria-label="Breadcrumb" className="mb-4">
                 <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-500">
