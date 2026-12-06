@@ -46,6 +46,7 @@ describe('Presentation file checks', () => {
     expect(sanitizePresentationFilename('My <Pitch> Deck!@# 2026.pdf')).toBe(
       'My Pitch Deck 2026.pdf',
     );
+    expect(sanitizePresentationFilename('..htaccess.pdf')).toBe('htaccess.pdf');
     expect(sanitizePresentationFilename('!!!.pptx')).toBe('presentation.pptx');
   });
 });

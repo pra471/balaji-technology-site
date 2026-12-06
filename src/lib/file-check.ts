@@ -63,6 +63,10 @@ export async function checkPresentationFile(
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
 
+  if (buffer.byteLength === 0 || buffer.byteLength > maxMb * 1024 * 1024) {
+    return { ok: false, message: `Presentation must be ${maxMb} MB or smaller` };
+  }
+
   if (!hasMatchingMagicBytes(buffer, ext)) {
     return {
       ok: false,

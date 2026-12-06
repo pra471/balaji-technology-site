@@ -37,6 +37,7 @@ export function sanitizePresentationFilename(filename: string): string {
   const cleanBase = rawBase
     .replace(/[^A-Za-z0-9._\- ]+/g, '')
     .trim()
+    .replace(/^\.+/, '')
     .replace(/\s+/g, ' ');
 
   if (!cleanBase) {

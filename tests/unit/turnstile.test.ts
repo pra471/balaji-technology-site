@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { extractClientIp, isAllowedRequestOrigin } from '@/lib/spam/checks';
 import { getAllowedTurnstileHostnames, verifyTurnstileToken } from '@/lib/spam/turnstile';
 
 describe('Turnstile hostname and action verification', () => {
@@ -107,5 +108,22 @@ describe('Turnstile hostname and action verification', () => {
       allowedHostnamesOverride: allowed,
     });
     expect(badActionRes.ok).toBe(false);
+  });
+
+  it('prefers Vercel edge IP headers and rejects cross-origin POST origins', () => {
+    const headers = new Headers({
+      'x-vercel-forwarded-for': '203.0.113.10, 10.0.0.1',
+      'x-forwarded-for': '198.51.100.99',
+    });
+    expect(extractClientIp(headers)).toBe('203.0.113.10');
+
+    const allowed = new Set(['balajitechnologies.in']);
+    expect(
+      isAllowedRequestOrigin(new Headers({ origin: 'https://balajitechnologies.in' }), allowed),
+    ).toBe(true);
+    expect(
+      isAllowedRequestOrigin(new Headers({ origin: 'https://evil.example' }), allowed),
+    ).toBe(false);
+    expect(isAllowedRequestOrigin(new Headers(), allowed)).toBe(true);
   });
 });

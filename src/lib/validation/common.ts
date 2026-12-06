@@ -101,7 +101,12 @@ export const consentRule = z
   .refine((v) => v === true, { message: CONSENT_ERROR });
 
 export const hiddenMetaFields = {
-  sourcePage: z.string().trim().max(200).default('/'),
+  sourcePage: z
+    .string()
+    .trim()
+    .max(200)
+    .default('/')
+    .transform((val) => (/^\/(?!\/)[^\r\n]*$/.test(val) ? val : '/')),
   startedAt: z.coerce.number().finite(),
   website: z.string().optional().default(''),
   turnstileToken: z.string().optional().default(''),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contactFieldsSchema } from '@/lib/validation/contact';
+import { contactFieldsSchema, contactPayloadSchema } from '@/lib/validation/contact';
 import { digitalizationFieldsSchema } from '@/lib/validation/digitalization';
 import { marketingFieldsSchema } from '@/lib/validation/marketing';
 import { startupFieldsSchema } from '@/lib/validation/startup';
@@ -167,6 +167,36 @@ describe('Form Zod validation schemas', () => {
       const messages = Object.fromEntries(invalid.error.issues.map((i) => [i.path[0], i.message]));
       expect(messages.topic).toBe('Choose an option');
       expect(messages.message).toBe('Message must be at least 10 characters');
+    }
+  });
+
+  it('normalises external or protocol-relative sourcePage to "/"', () => {
+    const validRel = contactPayloadSchema.safeParse({
+      formType: 'contact',
+      fullName: 'Priya Menon',
+      email: 'priya@example.com',
+      topic: 'General question',
+      message: 'Testing safe relative sourcePage normalization.',
+      consent: true,
+      startedAt: 1000,
+      sourcePage: '/contact',
+    });
+    expect(validRel.success).toBe(true);
+    if (validRel.success) expect(validRel.data.sourcePage).toBe('/contact');
+
+    for (const badPage of ['https://phish.example/x', '//evil.example/x', 'javascript:alert(1)']) {
+      const sanitized = contactPayloadSchema.safeParse({
+        formType: 'contact',
+        fullName: 'Priya Menon',
+        email: 'priya@example.com',
+        topic: 'General question',
+        message: 'Testing unsafe sourcePage normalization.',
+        consent: true,
+        startedAt: 1000,
+        sourcePage: badPage,
+      });
+      expect(sanitized.success).toBe(true);
+      if (sanitized.success) expect(sanitized.data.sourcePage).toBe('/');
     }
   });
 });
